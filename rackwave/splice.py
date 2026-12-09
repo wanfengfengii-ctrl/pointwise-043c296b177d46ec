@@ -14,10 +14,7 @@ def take_range(entry, begin, end):
         stop = logical + source.size
         lo, hi = max(begin, logical), min(end, stop)
         if lo < hi:
-            displacement = lo - logical
-            start = source.start
-            if displacement:
-                start = displacement if entry.ranges else source.start + displacement
+            start = source.start + (lo - logical)
             parts.append(Source(source.pack, start, hi - lo))
         logical = stop
         if logical >= end:

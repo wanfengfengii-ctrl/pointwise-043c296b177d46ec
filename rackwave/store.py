@@ -22,7 +22,8 @@ class Store:
         self._closed = False
         self._layout = Layout(directory)
         self._volume = PayloadVolume(self._layout.packs, capacity)
-        self._catalog, self._runs, self._log = recover(self._layout, self._volume)
+        self._catalog, self._runs, self._log, self._shift = recover(
+            self._layout, self._volume)
         self._ingest = Ingest(self._volume, self._log)
         self._points = {}
         self._locations = {}
